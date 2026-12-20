@@ -87,7 +87,7 @@ class PlantPredictor:
         """Load architecture, weights, and preprocessing configuration."""
         t_start = time.perf_counter()
         try:
-            ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=False)
+            ckpt = torch.load(self.checkpoint_path, map_location=self.device, weights_only=True)
         except Exception as exc:
             raise RuntimeError(f"Failed to load checkpoint at {self.checkpoint_path}: {exc}") from exc
 
@@ -203,6 +203,7 @@ class PlantPredictor:
         # Postprocessing: Softmax and top-k selection
         t_post_start = time.perf_counter()
         probs = torch.softmax(logits, dim=1).squeeze(0).cpu().numpy()
+        if top_k < 1: raise ValueError('top_k must be >= 1')
         k = min(top_k, self.num_classes)
         top_indices = np.argsort(probs)[::-1][:k]
 

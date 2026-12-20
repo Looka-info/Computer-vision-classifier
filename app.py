@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
-from typing import Optional
 
 import pandas as pd
 from PIL import Image
+
+Image.MAX_IMAGE_PIXELS = 25_000_000  # decompression-bomb guard
 import streamlit as st
 
 # Configure page settings

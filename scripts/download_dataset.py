@@ -55,6 +55,8 @@ def download_plantvillage_dataset(
     Returns:
         Path to prepared dataset directory.
     """
+    if not zip_url.lower().startswith("https://"):
+        raise ValueError("Dataset URL must use HTTPS.")
     target_path = Path(output_dir)
     target_path.mkdir(parents=True, exist_ok=True)
 

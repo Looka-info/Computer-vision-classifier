@@ -164,7 +164,7 @@ def measure_detailed_latency_breakdown(
 
     # 1. Checkpoint load & init
     t0 = time.perf_counter()
-    ckpt = torch.load(ckpt_file, map_location="cpu", weights_only=False)
+    ckpt = torch.load(ckpt_file, map_location="cpu", weights_only=True)
     num_classes = ckpt["metadata"]["num_classes"]
     arch = ckpt["metadata"].get("architecture", "ResNet")
 
@@ -273,7 +273,7 @@ def run_benchmark_suite(
 
     # Load model
     if model_path and Path(model_path).exists():
-        ckpt = torch.load(model_path, map_location="cpu", weights_only=False)
+        ckpt = torch.load(model_path, map_location="cpu", weights_only=True)
         meta = ckpt.get("metadata", {})
         arch_name = meta.get("architecture", architecture)
         num_classes = meta.get("num_classes", num_classes)

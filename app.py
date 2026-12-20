@@ -149,8 +149,15 @@ def main():
                 help="Upload a clear photograph of a single plant leaf.",
             )
             if uploaded_file is not None:
+                if uploaded_file.size > 10 * 1024 * 1024:
+                    st.error("Image is larger than 10 MB. Upload a smaller leaf photo.")
+                    uploaded_file = None
                 try:
-                    image_to_process = Image.open(uploaded_file)
+                    if uploaded_file is not None:
+                        image_to_process = Image.open(uploaded_file)
+                        image_to_process.verify()
+                        uploaded_file.seek(0)
+                        image_to_process = Image.open(uploaded_file)
                     st.image(image_to_process, caption="Uploaded Leaf Image", use_container_width=True)
                 except Exception as e:
                     st.error(f"Error loading image: {e}")

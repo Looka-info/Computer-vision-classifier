@@ -39,7 +39,7 @@ def evaluate_checkpoint(
     config = load_config(config_path)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=True)
     metadata = ckpt["metadata"]
     model_name = metadata.get("model_name", ckpt_path.stem)
     arch = metadata.get("architecture", "ResNet")

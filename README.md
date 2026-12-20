@@ -1,5 +1,8 @@
 # PlantVision — Plant Leaf Disease Classifier
 
+
+**Live site:** https://looka-info.github.io/Computer-vision-classifier/ — leaf diagnosis overview and real disease gallery.
+
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.6.0%2Bcu124-EE4C2C.svg?style=flat&logo=pytorch)](https://pytorch.org)
 [![torchvision](https://img.shields.io/badge/torchvision-0.21.0-EE4C2C.svg?style=flat)](https://pytorch.org)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.42.0-FF4B4B.svg?style=flat&logo=streamlit)](https://streamlit.io)

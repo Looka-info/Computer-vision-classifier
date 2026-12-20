@@ -58,7 +58,7 @@ def run_calibration_audit(config_path: str | None = None) -> dict:
     if not resnet_ckpt.exists():
         raise FileNotFoundError(f"Model checkpoint not found: {resnet_ckpt}")
 
-    ckpt = torch.load(resnet_ckpt, map_location="cpu", weights_only=False)
+    ckpt = torch.load(resnet_ckpt, map_location="cpu", weights_only=True)
     num_classes = ckpt["metadata"]["num_classes"]
     model = build_transfer_resnet18(num_classes=num_classes, pretrained=False)
     model.load_state_dict(ckpt["state_dict"])

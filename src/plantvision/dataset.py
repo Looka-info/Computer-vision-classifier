@@ -1,7 +1,8 @@
 """Dataset classes, DataLoaders, and batch builders."""
 
-from torchvision import transforms
 from __future__ import annotations
+
+from torchvision import transforms
 
 import json
 from pathlib import Path
